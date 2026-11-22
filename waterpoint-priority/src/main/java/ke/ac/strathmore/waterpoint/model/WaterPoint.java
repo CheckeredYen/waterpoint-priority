@@ -13,7 +13,6 @@ public class WaterPoint {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "water_point_id")
     private Long id;
-
     private String sourceRef;
     private String county;
     private String subCounty;
@@ -31,7 +30,6 @@ public class WaterPoint {
     private String status;
     private LocalDate statusDate;
     private LocalDate outOfServiceSince;
-
     // --- Behaviour (the operations from your class diagram) ---
 
     public boolean isFunctional() {
