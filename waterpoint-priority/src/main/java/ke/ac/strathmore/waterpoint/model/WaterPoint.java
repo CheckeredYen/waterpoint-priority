@@ -30,6 +30,7 @@ public class WaterPoint {
     private String status;
     private LocalDate statusDate;
     private LocalDate outOfServiceSince;
+    private Double nearestWorkingKm;
     // --- Behaviour (the operations from your class diagram) ---
 
     public boolean isFunctional() {
@@ -192,5 +193,9 @@ public class WaterPoint {
 
     public void setOutOfServiceSince(LocalDate outOfServiceSince) {
         this.outOfServiceSince = outOfServiceSince;
+    }
+
+    public Double getNearestWorkingKm() {
+        return nearestWorkingKm;
     }
 }
