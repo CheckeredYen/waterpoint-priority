@@ -2,7 +2,7 @@ package ke.ac.strathmore.waterpoint.service;
 
 public class PriorityCalculator {
     public static final int DOWNTIME_CAP_DAYS = 90;
-    public static final double ACCESS_CAP_KM = 5.0;
+    public static final double ACCESS_CAP_KM = 2.0;
 
     private final double riskWeight;
     private final double populationWeight;
