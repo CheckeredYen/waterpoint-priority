@@ -13,6 +13,11 @@ import java.util.List;
 @Service
 public class PriorityService {
 
+    public static final double RISK_WEIGHT = 0.35;
+    public static final double POPULATION_WEIGHT = 0.30;
+    public static final double DOWNTIME_WEIGHT = 0.20;
+    public static final double ACCESS_WEIGHT = 0.15;
+
     private final RiskPredictionRepository riskPredictionRepository;
 
     public PriorityService(RiskPredictionRepository riskPredictionRepository) {
@@ -33,18 +38,23 @@ public class PriorityService {
         }
 
         // 2. Score every point
-        PriorityCalculator calculator = new PriorityCalculator(0.35, 0.30, 0.20, 0.15, maxPopulation);
+        PriorityCalculator calculator = new PriorityCalculator(
+                RISK_WEIGHT, POPULATION_WEIGHT, DOWNTIME_WEIGHT, ACCESS_WEIGHT, maxPopulation);
         List<PriorityItem> queue = new ArrayList<>();
 
         for (RiskPrediction prediction : predictions) {
             WaterPoint point = prediction.getWaterPoint();
-            double score = calculator.score(
-                    !point.isFunctional(),
-                    prediction.getRiskScore().doubleValue(),
-                    point.getPopulationServed(),
-                    point.getDowntimeDays(),
-                    point.getNearestWorkingKm());
-            queue.add(new PriorityItem(point, prediction, score));
+            boolean broken = !point.isFunctional();
+            double risk = prediction.getRiskScore().doubleValue();
+
+            double r = calculator.riskPart(broken, risk);
+            double n = calculator.populationPart(point.getPopulationServed());
+            double d = calculator.downtimePart(point.getDowntimeDays());
+            double a = calculator.accessPart(point.getNearestWorkingKm());
+            double score = calculator.score(broken, risk, point.getPopulationServed(),
+                    point.getDowntimeDays(), point.getNearestWorkingKm());
+
+            queue.add(new PriorityItem(point, prediction, score, r, n, d, a));
         }
 
         // 3. Highest priority first (uses compareTo in PriorityItem)
